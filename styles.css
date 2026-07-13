@@ -1,0 +1,389 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbf8f1;
+  --surface: #fffdf8;
+  --surface-strong: #ffffff;
+  --text: #2b2b36;
+  --muted: #767386;
+  --line: #e8e0d4;
+  --accent: #7d63b8;
+  --accent-strong: #65489f;
+  --accent-soft: #eee8f8;
+  --danger: #c85b71;
+  --shadow: 0 16px 38px rgba(64, 54, 44, 0.1);
+}
+
+:root[data-theme="dark"] {
+  --bg: #1f1e1b;
+  --surface: #292823;
+  --surface-strong: #302f29;
+  --text: #fbf6ec;
+  --muted: #c7beb0;
+  --line: #484237;
+  --accent: #d8c7ff;
+  --accent-strong: #eee6ff;
+  --accent-soft: #3b3645;
+  --danger: #ff9caf;
+  --shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(780px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0 28px;
+}
+
+.brand-lockup {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 9vw, 3.8rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 1.35rem;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  margin-bottom: 6px;
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.is-active {
+  display: block;
+}
+
+.section-head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.section-head p {
+  max-width: 36rem;
+  color: var(--muted);
+}
+
+.section-head.compact {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 14px;
+}
+
+.type-list,
+.size-list {
+  display: grid;
+  gap: 12px;
+}
+
+.type-card,
+.size-row,
+.setup-panel,
+.meter-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.type-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 76px;
+  padding: 16px;
+  color: var(--text);
+  text-align: left;
+}
+
+.type-card strong,
+.size-title {
+  display: block;
+  font-size: 1.08rem;
+}
+
+.type-card span,
+.size-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.chevron {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  color: var(--accent-strong);
+  font-weight: 900;
+}
+
+.icon-button,
+.text-button,
+.primary-button,
+.secondary-button,
+.count-button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.icon-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+.text-button {
+  min-height: 38px;
+  padding: 0 12px;
+}
+
+.setup-panel,
+.meter-panel {
+  margin-bottom: 14px;
+  padding: 16px;
+}
+
+.setup-panel label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.setup-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+input[type="number"] {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  color: var(--text);
+  padding: 0 14px;
+}
+
+.primary-button {
+  min-height: 48px;
+  padding: 0 18px;
+  border-color: var(--accent);
+  background: var(--surface-strong);
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.meter-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.meter-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.clear-button {
+  width: 38px;
+  height: 38px;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.meter-label {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.meter-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--accent-strong);
+  font-size: clamp(2.2rem, 12vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.meter-value small {
+  font-size: 1rem;
+}
+
+.meter-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.meter-stats span {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-strong);
+}
+
+.progress-track {
+  overflow: hidden;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--text) 34%, var(--surface-strong));
+  transition: width 160ms ease;
+}
+
+.size-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-height: 76px;
+  gap: 12px;
+  padding: 14px;
+}
+
+.counter {
+  display: grid;
+  grid-template-columns: 42px minmax(46px, auto) 42px;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-button {
+  width: 42px;
+  height: 42px;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.count-value {
+  min-width: 46px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.secondary-button {
+  min-height: 46px;
+  padding: 0 12px;
+  font-weight: 800;
+}
+
+.is-negative .meter-value {
+  color: var(--danger);
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    padding: 18px 14px;
+  }
+
+  .brand-lockup {
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .setup-row {
+    grid-template-columns: 1fr;
+  }
+
+  .size-row {
+    grid-template-columns: 1fr;
+  }
+
+  .counter {
+    grid-template-columns: 46px 1fr 46px;
+  }
+
+  .count-button {
+    width: 46px;
+  }
+}

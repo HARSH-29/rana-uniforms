@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f1e1b" media="(prefers-color-scheme: dark)" />
+    <title>Rana Uniforms Cloth Calculator</title>
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="assets/rana-logo.png" alt="Rana Uniforms" />
+          <div>
+            <p class="eyebrow">Rana Uniforms</p>
+            <h1>Cloth Calculator</h1>
+          </div>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </header>
+
+      <section class="screen is-active" id="typeScreen" aria-labelledby="typeTitle">
+        <div class="section-head">
+          <h2 id="typeTitle">Choose Item</h2>
+          <p>Select the shirt or pant type to calculate thaan usage.</p>
+        </div>
+        <div class="type-list" id="typeList" aria-live="polite"></div>
+      </section>
+
+      <section class="screen" id="calculatorScreen" aria-labelledby="calculatorTitle">
+        <div class="section-head compact">
+          <button class="text-button" id="backButton" type="button">← Items</button>
+          <div>
+            <p class="eyebrow" id="selectedCategoryLabel">Selected</p>
+            <h2 id="calculatorTitle">Calculator</h2>
+          </div>
+        </div>
+
+        <form class="setup-panel" id="setupForm">
+          <label for="thaanLength">Thaan length in meters</label>
+          <div class="setup-row">
+            <input
+              id="thaanLength"
+              name="thaanLength"
+              inputmode="decimal"
+              min="0"
+              step="0.01"
+              type="number"
+              placeholder="Example: 100"
+              required
+            />
+            <button class="primary-button" type="submit">Start</button>
+          </div>
+        </form>
+
+        <section class="meter-panel" id="meterPanel" hidden>
+          <div class="meter-top">
+            <div>
+              <p class="meter-label">Remaining</p>
+              <p class="meter-value"><span id="remainingMeters">0</span><small>m</small></p>
+            </div>
+            <button class="icon-button clear-button" id="clearCountsButton" type="button" aria-label="Clear counts">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <div class="meter-stats">
+            <span>Start <strong id="startingMeters">0m</strong></span>
+            <span>Used <strong id="usedMeters">0m</strong></span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </section>
+
+        <div class="size-list" id="sizeList" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
