@@ -1,7 +1,7 @@
 {
   "name": "Rana Uniforms Cloth Calculator",
-  "short_name": "Cloth Calc",
-  "description": "Offline cloth usage calculator for shirts and pants.",
+  "short_name": "Rana Uniforms",
+  "description": "Offline cloth usage calculator for shirts, pants and skirts.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fbf8f1",

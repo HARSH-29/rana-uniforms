@@ -49,5 +49,19 @@
       { "label": "40", "meters": 1.05 },
       { "label": "42", "meters": 1.10 }
     ]
+  },
+  {
+    "id": "skirt",
+    "name": "Skirt",
+    "sizes": [
+      { "label": "14", "meters": 0.50 },
+      { "label": "16", "meters": 0.55 },
+      { "label": "18", "meters": 0.60 },
+      { "label": "20", "meters": 0.65 },
+      { "label": "22", "meters": 0.70 },
+      { "label": "24", "meters": 0.90 },
+      { "label": "26", "meters": 1.00 },
+      { "label": "28", "meters": 1.05 }
+    ]
   }
 ]
