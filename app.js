@@ -120,10 +120,47 @@ function renderSizeRows() {
       </div>
       <div class="counter" aria-label="Count for size ${size.label}">
         <button class="count-button" type="button" data-action="decrement" aria-label="Decrease size ${size.label}">−</button>
-        <span class="count-value" id="count-${size.label}">0</span>
+        <input
+          class="count-value"
+          id="count-${size.label}"
+          type="number"
+          min="0"
+          step="1"
+          inputmode="numeric"
+          value="0"
+          aria-label="Count for size ${size.label}"
+        />
         <button class="count-button" type="button" data-action="increment" aria-label="Increase size ${size.label}">+</button>
       </div>
     `;
+
+    const countInput = row.querySelector(".count-value");
+
+    countInput.addEventListener("keydown", (event) => {
+      if (["e", "E", "+", "-", ".", ","].includes(event.key)) {
+        event.preventDefault();
+      }
+    });
+
+    countInput.addEventListener("input", () => {
+      if (countInput.value === "") {
+        state.counts[size.label] = 0;
+        updateTotals();
+        return;
+      }
+
+      const parsed = Number.parseInt(countInput.value, 10);
+      if (Number.isFinite(parsed) && parsed >= 0) {
+        state.counts[size.label] = parsed;
+        updateTotals();
+      }
+    });
+
+    countInput.addEventListener("blur", () => {
+      state.counts[size.label] = normalizeCount(countInput.value);
+      countInput.value = state.counts[size.label];
+      updateTotals();
+    });
 
     row.querySelector('[data-action="decrement"]').addEventListener("click", () => {
       state.counts[size.label] = Math.max(0, state.counts[size.label] - 1);
@@ -143,8 +180,8 @@ function updateTotals() {
   const used = state.selectedCategory.sizes.reduce((total, size) => {
     const count = state.counts[size.label] || 0;
     const countElement = document.querySelector(`#count-${CSS.escape(size.label)}`);
-    if (countElement) {
-      countElement.textContent = count;
+    if (countElement && document.activeElement !== countElement) {
+      countElement.value = count;
     }
     return total + count * size.meters;
   }, 0);
@@ -187,4 +224,12 @@ function getInitialTheme() {
 
 function formatMeters(value) {
   return Number(value.toFixed(2)).toString();
+}
+
+function normalizeCount(value) {
+  const parsed = Number.parseInt(String(value), 10);
+  if (!Number.isFinite(parsed) || parsed < 0) {
+    return 0;
+  }
+  return parsed;
 }

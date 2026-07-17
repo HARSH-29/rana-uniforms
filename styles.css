@@ -340,10 +340,30 @@ input[type="number"] {
 }
 
 .count-value {
+  width: 100%;
   min-width: 46px;
+  max-width: 72px;
+  height: 42px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  color: var(--text);
   text-align: center;
   font-size: 1.2rem;
   font-weight: 900;
+  -moz-appearance: textfield;
+}
+
+.count-value::-webkit-outer-spin-button,
+.count-value::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.count-value:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 1px;
 }
 
 .secondary-button {
